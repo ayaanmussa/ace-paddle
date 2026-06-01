@@ -483,7 +483,7 @@ function CustomerApp({bookings,blockouts,waitlist,codes,settings,onBook,onWaitli
       {/* SUCCESS MODAL - separate so reset() works cleanly */}
       {phase==="success"&&lastBooking&&(
         <div style={{position:"fixed",inset:0,zIndex:300,background:"rgba(2,5,12,.92)",backdropFilter:"blur(16px)",display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
-          <div style={{width:"100%",maxWidth:520,background:"#060c16",border:"1px solid #0c1828",borderRadius:"26px 26px 0 0",padding:"28px 24px 48px",maxHeight:"92vh",overflowY:"auto",animation:"slideUp .3s cubic-bezier(.34,1.1,.64,1)"}}>
+          <div style={{width:"100%",maxWidth:520,background:"#060c16",border:"1px solid #0c1828",borderRadius:"26px 26px 0 0",padding:"28px 24px 48px",maxHeight:"92vh",overflowY:"auto",position:"relative",animation:"slideUp .3s cubic-bezier(.34,1.1,.64,1)"}}>
             <SuccessPanel booking={lastBooking} onDone={reset}/>
           </div>
         </div>
@@ -643,6 +643,8 @@ function SuccessPanel({booking, onDone}) {
   const ac=sp?"#a78bfa":pk?"#f97316":"#22c55e";
   return(
     <div style={{textAlign:"center"}}>
+      {/* Close button top right */}
+      <button onClick={onDone} style={{position:"absolute",top:16,right:16,width:36,height:36,borderRadius:"50%",border:"1.5px solid #1a2e44",background:"#0a1525",color:"#4a6080",fontSize:18,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:10}}>✕</button>
       <div style={{width:66,height:66,borderRadius:"50%",margin:"0 auto 14px",
         background:sp?"linear-gradient(135deg,#7c3aed,#4c1d95)":"linear-gradient(135deg,#22c55e,#15803d)",
         display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,
@@ -674,11 +676,22 @@ function SuccessPanel({booking, onDone}) {
           <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:26,color:ac,lineHeight:1}}>MWK {fmt(Math.round(booking.price))}</div>
         </div>
       </div>
-      <div style={{padding:"10px 14px",background:"rgba(249,115,22,.07)",border:"1px solid rgba(249,115,22,.2)",borderRadius:12,marginBottom:14,textAlign:"left"}}>
+      <div style={{padding:"10px 14px",background:"rgba(249,115,22,.07)",border:"1px solid rgba(249,115,22,.2)",borderRadius:12,marginBottom:20,textAlign:"left"}}>
         <div style={{fontSize:11,color:"#f97316",fontWeight:700,marginBottom:3}}>Remember</div>
         <div style={{fontSize:11,color:"#7a4020",lineHeight:1.6}}>Screenshot for your records &bull; Cancel {CANCEL_HOURS}h+ before session &bull; Pay cash at reception</div>
       </div>
-      <Btn bg="linear-gradient(135deg,#06b6d4,#0369a1)" glow="#06b6d440" onClick={onDone}>Book Another Session</Btn>
+      {/* Plain native button — no Btn wrapper to avoid any disabled/glow logic interfering */}
+      <button
+        onClick={()=>{ onDone(); }}
+        style={{display:"block",width:"100%",padding:"18px",borderRadius:14,border:"none",
+          background:"linear-gradient(135deg,#06b6d4,#0369a1)",color:"#fff",
+          fontSize:16,fontWeight:900,cursor:"pointer",
+          boxShadow:"0 8px 28px rgba(6,182,212,.4)",
+          WebkitTapHighlightColor:"transparent",
+          touchAction:"manipulation",
+        }}>
+        Book Another Session
+      </button>
     </div>
   );
 }
